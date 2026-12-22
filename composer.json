@@ -1,0 +1,31 @@
+{
+    "name": "auror/les-anciens-de-saint-vincent",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Aurore Alves",
+            "email": "aurore23.alves@gmail.com"
+        }
+    ],
+    "require": {
+        "symfony/framework-bundle": "8.1.*",
+        "symfony/console": "8.1.*",
+        "symfony/dotenv": "8.1.*",
+        "symfony/runtime": "8.1.*",
+        "symfony/yaml": "8.1.*",
+        "symfony/orm-pack": "^2.7",
+        "symfony/security-bundle": "^8.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "symfony/runtime": true
+        }
+    },
+    "require-dev": {
+        "symfony/maker-bundle": "^1.68"
+    }
+}
