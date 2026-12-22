@@ -26,7 +26,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 20)]
-    private ?string $userType = null;
+    private ?string $role = null;
 
     #[ORM\Column(options: ['default' => false])]
     private bool $isAdmin = false;
@@ -90,14 +90,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
     }
 
-    public function getUserType(): ?string
+    public function getRole(): ?string
     {
-        return $this->userType;
+        return $this->role;
     }
 
-    public function setUserType(string $userType): static
+    public function setRole(string $role): static
     {
-        $this->userType = $userType;
+        $this->role = $role;
         return $this;
     }
 
@@ -141,12 +141,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function setPerson(?Person $person): static
     {
-        // unset the owning side of the relation if necessary
         if ($person === null && $this->person !== null) {
             $this->person->setUser(null);
         }
 
-        // set the owning side of the relation if necessary
         if ($person !== null && $person->getUser() !== $this) {
             $person->setUser($this);
         }
