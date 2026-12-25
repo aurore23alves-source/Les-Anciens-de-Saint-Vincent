@@ -55,7 +55,7 @@ class Person
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $informedAt = null;
 
-    #[ORM\Column(length: 20)]
+    #[ORM\Column(length: 10)]
     private ?string $managedBy = null;
 
     #[ORM\Column(options: ['default' => false])]
@@ -69,6 +69,9 @@ class Person
 
     #[ORM\OneToOne(inversedBy: 'person', cascade: ['persist', 'remove'])]
     private ?User $user = null;
+
+    #[ORM\ManyToOne]
+    private ?Department $department = null;
 
     public function getId(): ?int
     {
@@ -281,7 +284,17 @@ class Person
     public function setUser(?User $user): static
     {
         $this->user = $user;
+        return $this;
+    }
 
+    public function getDepartment(): ?Department
+    {
+        return $this->department;
+    }
+
+    public function setDepartment(?Department $department): static
+    {
+        $this->department = $department;
         return $this;
     }
 }
