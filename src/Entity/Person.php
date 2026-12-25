@@ -283,7 +283,21 @@ class Person
 
     public function setUser(?User $user): static
     {
+        if ($this->user === $user) {
+            return $this;
+        }
+
+        $oldUser = $this->user;
         $this->user = $user;
+
+        if ($oldUser !== null && $oldUser->getPerson() === $this) {
+            $oldUser->setPerson(null);
+        }
+
+        if ($user !== null && $user->getPerson() !== $this) {
+            $user->setPerson($this);
+        }
+
         return $this;
     }
 

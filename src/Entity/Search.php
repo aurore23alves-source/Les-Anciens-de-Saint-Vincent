@@ -49,7 +49,7 @@ class Search
     #[ORM\Column(options: ['default' => false])]
     private bool $found = false;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $confirmedAt = null;
 
     public function getId(): ?int
@@ -183,7 +183,7 @@ class Search
         return $this->confirmedAt;
     }
 
-    public function setConfirmedAt(\DateTimeImmutable $confirmedAt): static
+    public function setConfirmedAt(?\DateTimeImmutable $confirmedAt): static
     {
         $this->confirmedAt = $confirmedAt;
         return $this;

@@ -2,11 +2,11 @@
 
 namespace App\Entity;
 
+
 use App\Repository\SchoolRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: SchoolRepository::class)]
-#[ORM\UniqueConstraint(name: 'UNIQ_SCHOOL_NAME', fields: ['name'])]
 class School
 {
     #[ORM\Id]
@@ -14,7 +14,7 @@ class School
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $name = null;
 
     #[ORM\Column(length: 100, nullable: true)]
@@ -36,7 +36,6 @@ class School
     public function setName(string $name): static
     {
         $this->name = $name;
-
         return $this;
     }
 
@@ -48,7 +47,6 @@ class School
     public function setCity(?string $city): static
     {
         $this->city = $city;
-
         return $this;
     }
 
@@ -60,7 +58,6 @@ class School
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
 }

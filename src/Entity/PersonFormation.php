@@ -6,7 +6,14 @@ use App\Repository\PersonFormationRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PersonFormationRepository::class)]
-#[ORM\UniqueConstraint(name: 'UNIQ_PERSON_FORMATION', fields: ['person', 'formation'])]
+#[ORM\Table(
+    uniqueConstraints: [
+        new ORM\UniqueConstraint(
+            name: 'UNIQ_PERSON_FORMATION',
+            columns: ['person_id', 'formation_id']
+        )
+    ]
+)]
 class PersonFormation
 {
     #[ORM\Id]

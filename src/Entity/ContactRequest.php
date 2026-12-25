@@ -56,7 +56,6 @@ class ContactRequest
     public function setSender(?Person $sender): static
     {
         $this->sender = $sender;
-
         return $this;
     }
 
@@ -68,7 +67,6 @@ class ContactRequest
     public function setRecipient(?Person $recipient): static
     {
         $this->recipient = $recipient;
-
         return $this;
     }
 
@@ -80,7 +78,6 @@ class ContactRequest
     public function setOffer(?Offer $offer): static
     {
         $this->offer = $offer;
-
         return $this;
     }
 
@@ -92,7 +89,6 @@ class ContactRequest
     public function setReason(string $reason): static
     {
         $this->reason = $reason;
-
         return $this;
     }
 
@@ -104,7 +100,6 @@ class ContactRequest
     public function setMessage(string $message): static
     {
         $this->message = $message;
-
         return $this;
     }
 
@@ -116,7 +111,6 @@ class ContactRequest
     public function setStatus(string $status): static
     {
         $this->status = $status;
-
         return $this;
     }
 
@@ -128,7 +122,6 @@ class ContactRequest
     public function setAnswerMessage(?string $answerMessage): static
     {
         $this->answerMessage = $answerMessage;
-
         return $this;
     }
 
@@ -140,7 +133,6 @@ class ContactRequest
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
 
@@ -152,7 +144,6 @@ class ContactRequest
     public function setAnsweredAt(?\DateTimeImmutable $answeredAt): static
     {
         $this->answeredAt = $answeredAt;
-
         return $this;
     }
 }
