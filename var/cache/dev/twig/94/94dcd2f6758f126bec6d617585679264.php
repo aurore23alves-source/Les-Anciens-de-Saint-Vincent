@@ -1,0 +1,154 @@
+<?php
+
+use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Extension\CoreExtension;
+use Twig\Extension\SandboxExtension;
+use Twig\MacroNamespace;
+use Twig\Markup;
+use Twig\Sandbox\SecurityError;
+use Twig\Sandbox\SecurityNotAllowedTagError;
+use Twig\Sandbox\SecurityNotAllowedFilterError;
+use Twig\Sandbox\SecurityNotAllowedFunctionError;
+use Twig\Sandbox\SecurityNotAllowedTestError;
+use Twig\Source;
+use Twig\Template;
+use Twig\TemplateWrapper;
+
+/* @Maker/form/Type.tpl.php */
+class __TwigTemplate_0b77ed9ead13f3a46b6e62a34a5ca4c8 extends Template
+{
+    private Source $source;
+    /**
+     * @var array<string, MacroNamespace>
+     */
+    private array $macros = [];
+
+    public function __construct(Environment $env)
+    {
+        parent::__construct($env);
+
+        $this->source = $this->getSourceContext();
+
+        $this->parent = false;
+
+        $this->blocks = [
+        ];
+    }
+
+    protected function doDisplay(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "template", "@Maker/form/Type.tpl.php"));
+
+        // line 1
+        yield "<?= \"<?php\\n\" ?>
+
+namespace <?= \$namespace ?>;
+
+<?= \$use_statements; ?>
+
+class <?= \$class_name ?> extends AbstractType
+{
+    public function buildForm(FormBuilderInterface \$builder, array \$options): void
+    {
+        \$builder
+<?php foreach (\$form_fields as \$form_field => \$typeOptions): ?>
+<?php if (null === \$typeOptions[\x27type\x27] && !\$typeOptions[\x27options_code\x27]): ?>
+            ->add(\x27<?= \$form_field ?>\x27)
+<?php elseif (null !== \$typeOptions[\x27type\x27] && !\$typeOptions[\x27options_code\x27]): ?>
+            ->add(\x27<?= \$form_field ?>\x27, <?= \$typeOptions[\x27type\x27] ?>::class)
+<?php else: ?>
+            ->add(\x27<?= \$form_field ?>\x27, <?= \$typeOptions[\x27type\x27] ? (\$typeOptions[\x27type\x27].\x27::class\x27) : \x27null\x27 ?>, [
+                <?= \$typeOptions[\x27options_code\x27].\"\\n\" ?>
+            ])
+<?php endif; ?>
+<?php endforeach; ?>
+        ;
+    }
+
+    public function configureOptions(OptionsResolver \$resolver): void
+    {
+        \$resolver->setDefaults([
+<?php if (\$bounded_class_name): ?>
+            \x27data_class\x27 => <?= \$bounded_class_name ?>::class,
+<?php else: ?>
+            // Configure your form options here
+<?php endif ?>
+        ]);
+    }
+}
+";
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        return; yield;
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getTemplateName(): string
+    {
+        return "@Maker/form/Type.tpl.php";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDefaultEscapeStrategy(): string|false
+    {
+        return "html";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDebugInfo(): array
+    {
+        return array (  47 => 1,);
+    }
+
+    public function getSourceContext(): Source
+    {
+        return new Source("<?= \"<?php\\n\" ?>
+
+namespace <?= \$namespace ?>;
+
+<?= \$use_statements; ?>
+
+class <?= \$class_name ?> extends AbstractType
+{
+    public function buildForm(FormBuilderInterface \$builder, array \$options): void
+    {
+        \$builder
+<?php foreach (\$form_fields as \$form_field => \$typeOptions): ?>
+<?php if (null === \$typeOptions[\x27type\x27] && !\$typeOptions[\x27options_code\x27]): ?>
+            ->add(\x27<?= \$form_field ?>\x27)
+<?php elseif (null !== \$typeOptions[\x27type\x27] && !\$typeOptions[\x27options_code\x27]): ?>
+            ->add(\x27<?= \$form_field ?>\x27, <?= \$typeOptions[\x27type\x27] ?>::class)
+<?php else: ?>
+            ->add(\x27<?= \$form_field ?>\x27, <?= \$typeOptions[\x27type\x27] ? (\$typeOptions[\x27type\x27].\x27::class\x27) : \x27null\x27 ?>, [
+                <?= \$typeOptions[\x27options_code\x27].\"\\n\" ?>
+            ])
+<?php endif; ?>
+<?php endforeach; ?>
+        ;
+    }
+
+    public function configureOptions(OptionsResolver \$resolver): void
+    {
+        \$resolver->setDefaults([
+<?php if (\$bounded_class_name): ?>
+            \x27data_class\x27 => <?= \$bounded_class_name ?>::class,
+<?php else: ?>
+            // Configure your form options here
+<?php endif ?>
+        ]);
+    }
+}
+", "@Maker/form/Type.tpl.php", "C:\\wamp64\\www\\Les-Anciens-de-Saint-Vincent\\vendor\\symfony\\maker-bundle\\templates\\form\\Type.tpl.php");
+    }
+}

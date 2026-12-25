@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Controller;
+
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class PersonController extends AbstractController
+{
+    #[Route('/personnes', name: 'app_person')]
+    public function index(): Response
+    {
+        return $this->render('person/index.html.twig');
+    }
+}

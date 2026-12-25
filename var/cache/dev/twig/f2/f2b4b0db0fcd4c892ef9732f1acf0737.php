@@ -1,0 +1,146 @@
+<?php
+
+use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Extension\CoreExtension;
+use Twig\Extension\SandboxExtension;
+use Twig\MacroNamespace;
+use Twig\Markup;
+use Twig\Sandbox\SecurityError;
+use Twig\Sandbox\SecurityNotAllowedTagError;
+use Twig\Sandbox\SecurityNotAllowedFilterError;
+use Twig\Sandbox\SecurityNotAllowedFunctionError;
+use Twig\Sandbox\SecurityNotAllowedTestError;
+use Twig\Source;
+use Twig\Template;
+use Twig\TemplateWrapper;
+
+/* @Maker/validator/Validator.tpl.php */
+class __TwigTemplate_e93a0c995c1f72617da94ccd6e0cef64 extends Template
+{
+    private Source $source;
+    /**
+     * @var array<string, MacroNamespace>
+     */
+    private array $macros = [];
+    private \Twig\Runtime\EscaperRuntime $escaper;
+
+    public function __construct(Environment $env)
+    {
+        parent::__construct($env);
+
+        $this->source = $this->getSourceContext();
+
+        $this->escaper = $env->getRuntime('Twig\Runtime\EscaperRuntime');
+
+        $this->parent = false;
+
+        $this->blocks = [
+        ];
+    }
+
+    protected function doDisplay(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "template", "@Maker/validator/Validator.tpl.php"));
+
+        // line 1
+        yield "<?= \"<?php\\n\" ?>
+
+namespace <?= \$class_data->getNamespace(); ?>;
+
+<?= \$class_data->getUseStatements(); ?>
+
+<?= \$class_data->getClassDeclaration(); ?>
+
+{
+    /**
+     * @param <?= \$constraint_class_name ?> \$constraint
+     */
+    public function validate(mixed \$value, Constraint \$constraint): void
+    {
+        if (null === \$value || \x27\x27 === \$value) {
+            return;
+        }
+
+        // TODO: implement the validation here
+        \$this->context->buildViolation(\$constraint->message)
+            ->setParameter(\x27";
+        // line 21
+        yield (string) $this->escaper->escape((isset($context["value"]) || array_key_exists("value", $context) ? $context["value"] : (function () { throw new RuntimeError('Variable "value" does not exist.', 21, $this->source); })()), "html", null, true);
+        yield "\x27, \$value)
+            ->addViolation()
+        ;
+    }
+}
+";
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        return; yield;
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getTemplateName(): string
+    {
+        return "@Maker/validator/Validator.tpl.php";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function isTraitable(): bool
+    {
+        return false;
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDefaultEscapeStrategy(): string|false
+    {
+        return "html";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDebugInfo(): array
+    {
+        return array (  72 => 21,  50 => 1,);
+    }
+
+    public function getSourceContext(): Source
+    {
+        return new Source("<?= \"<?php\\n\" ?>
+
+namespace <?= \$class_data->getNamespace(); ?>;
+
+<?= \$class_data->getUseStatements(); ?>
+
+<?= \$class_data->getClassDeclaration(); ?>
+
+{
+    /**
+     * @param <?= \$constraint_class_name ?> \$constraint
+     */
+    public function validate(mixed \$value, Constraint \$constraint): void
+    {
+        if (null === \$value || \x27\x27 === \$value) {
+            return;
+        }
+
+        // TODO: implement the validation here
+        \$this->context->buildViolation(\$constraint->message)
+            ->setParameter(\x27{{ value }}\x27, \$value)
+            ->addViolation()
+        ;
+    }
+}
+", "@Maker/validator/Validator.tpl.php", "C:\\wamp64\\www\\Les-Anciens-de-Saint-Vincent\\vendor\\symfony\\maker-bundle\\templates\\validator\\Validator.tpl.php");
+    }
+}

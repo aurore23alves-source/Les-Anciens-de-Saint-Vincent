@@ -1,0 +1,178 @@
+<?php
+
+use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Extension\CoreExtension;
+use Twig\Extension\SandboxExtension;
+use Twig\MacroNamespace;
+use Twig\Markup;
+use Twig\Sandbox\SecurityError;
+use Twig\Sandbox\SecurityNotAllowedTagError;
+use Twig\Sandbox\SecurityNotAllowedFilterError;
+use Twig\Sandbox\SecurityNotAllowedFunctionError;
+use Twig\Sandbox\SecurityNotAllowedTestError;
+use Twig\Source;
+use Twig\Template;
+use Twig\TemplateWrapper;
+
+/* @Maker/authenticator/LoginFormAuthenticator.tpl.php */
+class __TwigTemplate_e0b149de1c07e775394eda39a2520ce4 extends Template
+{
+    private Source $source;
+    /**
+     * @var array<string, MacroNamespace>
+     */
+    private array $macros = [];
+
+    public function __construct(Environment $env)
+    {
+        parent::__construct($env);
+
+        $this->source = $this->getSourceContext();
+
+        $this->parent = false;
+
+        $this->blocks = [
+        ];
+    }
+
+    protected function doDisplay(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "template", "@Maker/authenticator/LoginFormAuthenticator.tpl.php"));
+
+        // line 1
+        yield "<?= \"<?php\\n\" ?>
+
+namespace <?= \$namespace ?>;
+
+<?= \$use_statements; ?>
+
+class <?= \$class_name; ?> extends AbstractLoginFormAuthenticator
+{
+    use TargetPathTrait;
+
+    public const LOGIN_ROUTE = \x27app_login\x27;
+
+    public function __construct(private UrlGeneratorInterface \$urlGenerator)
+    {
+    }
+
+    public function authenticate(Request \$request): Passport
+    {
+        \$<?= \$username_field_var ?> = \$request->getPayload()->getString(\x27<?= \$username_field ?>\x27);
+
+        \$request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, \$<?= \$username_field_var ?>);
+
+        return new Passport(
+            new UserBadge(\$<?= \$username_field_var ?>),
+            new PasswordCredentials(\$request->getPayload()->getString(\x27password\x27)),
+            [
+                new CsrfTokenBadge(\x27authenticate\x27, \$request->getPayload()->getString(\x27_csrf_token\x27)),<?= \$remember_me_badge ? \"
+                new RememberMeBadge(),\\n\" : \"\" ?>
+            ]
+        );
+    }
+
+    public function onAuthenticationSuccess(Request \$request, TokenInterface \$token, string \$firewallName): ?Response
+    {
+        if (\$targetPath = \$this->getTargetPath(\$request->getSession(), \$firewallName)) {
+            return new RedirectResponse(\$targetPath);
+        }
+
+        // For example:
+        // return new RedirectResponse(\$this->urlGenerator->generate(\x27some_route\x27));
+        throw new \\Exception(\x27TODO: provide a valid redirect inside \x27.__FILE__);
+    }
+
+    protected function getLoginUrl(Request \$request): string
+    {
+        return \$this->urlGenerator->generate(self::LOGIN_ROUTE);
+    }
+}
+";
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        return; yield;
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getTemplateName(): string
+    {
+        return "@Maker/authenticator/LoginFormAuthenticator.tpl.php";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDefaultEscapeStrategy(): string|false
+    {
+        return "html";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDebugInfo(): array
+    {
+        return array (  47 => 1,);
+    }
+
+    public function getSourceContext(): Source
+    {
+        return new Source("<?= \"<?php\\n\" ?>
+
+namespace <?= \$namespace ?>;
+
+<?= \$use_statements; ?>
+
+class <?= \$class_name; ?> extends AbstractLoginFormAuthenticator
+{
+    use TargetPathTrait;
+
+    public const LOGIN_ROUTE = \x27app_login\x27;
+
+    public function __construct(private UrlGeneratorInterface \$urlGenerator)
+    {
+    }
+
+    public function authenticate(Request \$request): Passport
+    {
+        \$<?= \$username_field_var ?> = \$request->getPayload()->getString(\x27<?= \$username_field ?>\x27);
+
+        \$request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, \$<?= \$username_field_var ?>);
+
+        return new Passport(
+            new UserBadge(\$<?= \$username_field_var ?>),
+            new PasswordCredentials(\$request->getPayload()->getString(\x27password\x27)),
+            [
+                new CsrfTokenBadge(\x27authenticate\x27, \$request->getPayload()->getString(\x27_csrf_token\x27)),<?= \$remember_me_badge ? \"
+                new RememberMeBadge(),\\n\" : \"\" ?>
+            ]
+        );
+    }
+
+    public function onAuthenticationSuccess(Request \$request, TokenInterface \$token, string \$firewallName): ?Response
+    {
+        if (\$targetPath = \$this->getTargetPath(\$request->getSession(), \$firewallName)) {
+            return new RedirectResponse(\$targetPath);
+        }
+
+        // For example:
+        // return new RedirectResponse(\$this->urlGenerator->generate(\x27some_route\x27));
+        throw new \\Exception(\x27TODO: provide a valid redirect inside \x27.__FILE__);
+    }
+
+    protected function getLoginUrl(Request \$request): string
+    {
+        return \$this->urlGenerator->generate(self::LOGIN_ROUTE);
+    }
+}
+", "@Maker/authenticator/LoginFormAuthenticator.tpl.php", "C:\\wamp64\\www\\Les-Anciens-de-Saint-Vincent\\vendor\\symfony\\maker-bundle\\templates\\authenticator\\LoginFormAuthenticator.tpl.php");
+    }
+}

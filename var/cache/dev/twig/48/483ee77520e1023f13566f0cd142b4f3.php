@@ -1,0 +1,136 @@
+<?php
+
+use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Extension\CoreExtension;
+use Twig\Extension\SandboxExtension;
+use Twig\MacroNamespace;
+use Twig\Markup;
+use Twig\Sandbox\SecurityError;
+use Twig\Sandbox\SecurityNotAllowedTagError;
+use Twig\Sandbox\SecurityNotAllowedFilterError;
+use Twig\Sandbox\SecurityNotAllowedFunctionError;
+use Twig\Sandbox\SecurityNotAllowedTestError;
+use Twig\Source;
+use Twig\Template;
+use Twig\TemplateWrapper;
+
+/* @Maker/resetPassword/ResetPasswordRequestFormType.tpl.php */
+class __TwigTemplate_7b90eecb8b35c16be409f13f1ff9a36b extends Template
+{
+    private Source $source;
+    /**
+     * @var array<string, MacroNamespace>
+     */
+    private array $macros = [];
+
+    public function __construct(Environment $env)
+    {
+        parent::__construct($env);
+
+        $this->source = $this->getSourceContext();
+
+        $this->parent = false;
+
+        $this->blocks = [
+        ];
+    }
+
+    protected function doDisplay(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "template", "@Maker/resetPassword/ResetPasswordRequestFormType.tpl.php"));
+
+        // line 1
+        yield "<?= \"<?php\\n\" ?>
+
+namespace <?= \$namespace ?>;
+
+<?= \$use_statements ?>
+
+class <?= \$class_name ?> extends AbstractType
+{
+    public function buildForm(FormBuilderInterface \$builder, array \$options): void
+    {
+        \$builder
+            ->add(\x27<?= \$email_field ?>\x27, EmailType::class, [
+                \x27attr\x27 => [\x27autocomplete\x27 => \x27email\x27],
+                \x27constraints\x27 => [
+                    new NotBlank(
+                        message: \x27Please enter your email\x27,
+                    ),
+                ],
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver \$resolver): void
+    {
+        \$resolver->setDefaults([]);
+    }
+}
+";
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        return; yield;
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getTemplateName(): string
+    {
+        return "@Maker/resetPassword/ResetPasswordRequestFormType.tpl.php";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDefaultEscapeStrategy(): string|false
+    {
+        return "html";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDebugInfo(): array
+    {
+        return array (  47 => 1,);
+    }
+
+    public function getSourceContext(): Source
+    {
+        return new Source("<?= \"<?php\\n\" ?>
+
+namespace <?= \$namespace ?>;
+
+<?= \$use_statements ?>
+
+class <?= \$class_name ?> extends AbstractType
+{
+    public function buildForm(FormBuilderInterface \$builder, array \$options): void
+    {
+        \$builder
+            ->add(\x27<?= \$email_field ?>\x27, EmailType::class, [
+                \x27attr\x27 => [\x27autocomplete\x27 => \x27email\x27],
+                \x27constraints\x27 => [
+                    new NotBlank(
+                        message: \x27Please enter your email\x27,
+                    ),
+                ],
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver \$resolver): void
+    {
+        \$resolver->setDefaults([]);
+    }
+}
+", "@Maker/resetPassword/ResetPasswordRequestFormType.tpl.php", "C:\\wamp64\\www\\Les-Anciens-de-Saint-Vincent\\vendor\\symfony\\maker-bundle\\templates\\resetPassword\\ResetPasswordRequestFormType.tpl.php");
+    }
+}

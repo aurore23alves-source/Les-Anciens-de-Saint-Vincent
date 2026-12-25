@@ -7,4 +7,5 @@ return [
     'SecurityBundle' => new \Symfony\Bundle\SecurityBundle\SecurityBundle(),
     'DoctrineBundle' => new \Doctrine\Bundle\DoctrineBundle\DoctrineBundle(),
     'MakerBundle' => new \Symfony\Bundle\MakerBundle\MakerBundle(),
+    'TwigBundle' => new \Symfony\Bundle\TwigBundle\TwigBundle(),
 ];
