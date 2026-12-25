@@ -67,7 +67,7 @@ class Person
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $updatedAt = null;
 
-    #[ORM\OneToOne(inversedBy: 'person', cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(inversedBy: 'person', cascade: ['persist'])]
     private ?User $user = null;
 
     #[ORM\ManyToOne]
