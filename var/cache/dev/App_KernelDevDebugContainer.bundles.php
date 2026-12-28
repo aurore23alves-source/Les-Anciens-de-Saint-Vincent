@@ -8,4 +8,5 @@ return [
     'DoctrineBundle' => new \Doctrine\Bundle\DoctrineBundle\DoctrineBundle(),
     'MakerBundle' => new \Symfony\Bundle\MakerBundle\MakerBundle(),
     'TwigBundle' => new \Symfony\Bundle\TwigBundle\TwigBundle(),
+    'DoctrineFixturesBundle' => new \Doctrine\Bundle\FixturesBundle\DoctrineFixturesBundle(),
 ];
