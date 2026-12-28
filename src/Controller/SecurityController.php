@@ -11,6 +11,6 @@ final class SecurityController extends AbstractController
     #[Route('/connexion', name: 'app_login')]
     public function login(): Response
     {
-        return $this->render('security/login.html.twig');
+        return $this->render('security/index.html.twig');
     }
 }
