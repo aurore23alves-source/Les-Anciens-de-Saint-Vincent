@@ -278,6 +278,7 @@
         <argument type="service" id=".service_locator.TJNRSaV.App\Controller\TestimonialController"/>
       </call>
     </service>
+    <service id="App\DataFixtures\DepartmentFixtures" class="App\DataFixtures\DepartmentFixtures" autowire="true" autoconfigure="true"/>
     <service id="App\Repository\CareerStepRepository" class="App\Repository\CareerStepRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
@@ -3297,6 +3298,7 @@
         <argument>App\Controller\SearchController</argument>
         <argument>App\Controller\SecurityController</argument>
         <argument>App\Controller\TestimonialController</argument>
+        <argument>App\DataFixtures\DepartmentFixtures</argument>
         <argument>App\Repository\CareerStepRepository</argument>
         <argument>App\Repository\CategoryRepository</argument>
         <argument>App\Repository\CompanyRepository</argument>
@@ -4494,6 +4496,9 @@
         </argument>
         <argument key="TestimonialController" type="collection">
           <argument>App\Controller\TestimonialController</argument>
+        </argument>
+        <argument key="DepartmentFixtures" type="collection">
+          <argument>App\DataFixtures\DepartmentFixtures</argument>
         </argument>
         <argument key="CareerStepRepository" type="collection">
           <argument>App\Repository\CareerStepRepository</argument>
