@@ -12,23 +12,20 @@ class FormationFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $formations = [
-            ['BTS SIO SLAM', 'Solutions logicielles et applications métiers', 'bts-sio-slam'],
-            ['BTS SIO SISR', 'Solutions d’infrastructure, systèmes et réseaux', 'bts-sio-sisr'],
-            ['BTS CIEL', 'Cybersécurité, informatique et réseaux, électronique', 'bts-ciel'],
-            ['BUT Informatique', 'Bachelor universitaire de technologie informatique', 'but-informatique'],
-            ['Licence Informatique', 'Licence mention informatique', 'licence-informatique'],
-            ['Master Informatique', 'Master mention informatique', 'master-informatique'],
-            ['Bachelor Dev Web', 'Bachelor développement web', 'bachelor-dev-web'],
+            ['BTS SIO', 'BTS Services informatiques aux organisations, option SLAM', 'bts-sio'],
+            ['Bachelor', 'Bachelor Développement Web & Management de projet', 'bachelor'],
         ];
 
-        foreach ($formations as [$name, $description, $slug]) {
+        foreach ($formations as [$name, $fullName, $slug]) {
             $formation = new Formation();
             $formation->setName($name);
-            $formation->setDescription($description);
+            $formation->setFullName($fullName);
             $formation->setSlug($slug);
             $manager->persist($formation);
         }
 
         $manager->flush();
+
+
     }
 }

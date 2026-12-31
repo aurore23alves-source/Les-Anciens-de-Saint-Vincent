@@ -10,13 +10,13 @@ class CategoryFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        $categories = [
-            ['Stage', 'stage'],
-            ['Alternance', 'alternance'],
-            ['CDI', 'emploi'],
-            ['CDD', 'emploi'],
-            ['Freelance', 'emploi'],
-        ];
+    $categories = [
+        ['Stage', 'discovery'],
+        ['Alternance', 'work_study'],
+        ['Job étudiant', 'job'],
+        ['CDD', 'job'],
+        ['CDI', 'job'],
+    ];
 
         foreach ($categories as [$name, $family]) {
             $category = new Category();

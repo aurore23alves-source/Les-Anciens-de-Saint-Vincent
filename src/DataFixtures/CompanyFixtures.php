@@ -24,7 +24,8 @@ class CompanyFixtures extends Fixture
         foreach ($companies as [$name, $location]) {
             $company = new Company();
             $company->setName($name);
-            $company->setLocation($location);
+            $company->setCity($location);
+            $company->setCreatedAt(new \DateTimeImmutable());
             $manager->persist($company);
         }
 

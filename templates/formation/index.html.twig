@@ -8,4 +8,11 @@
 
     <p>Découvrez les différentes formations proposées à Saint-Vincent.</p>
 
+    <h2>Liste des formations</h2>
+
+    {% for formation in formations %}
+        <h3> - {{ formation.name }}</h3>
+        <p>{{ formation.fullName }}</p>
+    {% endfor %}
+
 {% endblock %}

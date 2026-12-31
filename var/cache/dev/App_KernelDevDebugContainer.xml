@@ -303,6 +303,12 @@
     <service id="App\DataFixtures\SchoolFixtures" class="App\DataFixtures\SchoolFixtures" autowire="true" autoconfigure="true">
       <tag name="doctrine.fixture.orm"/>
     </service>
+    <service id="App\DataFixtures\SectorFixtures" class="App\DataFixtures\SectorFixtures" autowire="true" autoconfigure="true">
+      <tag name="doctrine.fixture.orm"/>
+    </service>
+    <service id="App\DataFixtures\UserFixtures" class="App\DataFixtures\UserFixtures" autowire="true" autoconfigure="true">
+      <tag name="doctrine.fixture.orm"/>
+    </service>
     <service id="App\Repository\CareerStepRepository" class="App\Repository\CareerStepRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
@@ -575,7 +581,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver" priority="-50">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.8JS6QTA"/>
+      <argument type="service" id=".service_locator.Y7fod0U"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver" priority="-100">controller.argument_value_resolver</tag>
@@ -1796,7 +1802,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.8JS6QTA"/>
+      <argument type="service" id=".service_locator.Y7fod0U"/>
     </service>
     <service id="debug.console.argument_resolver" class="Symfony\Component\Console\ArgumentResolver\TraceableArgumentResolver">
       <tag name="container.decorator" id="console.argument_resolver" inner="debug.console.argument_resolver.inner"/>
@@ -3327,6 +3333,8 @@
         <argument>App\DataFixtures\DepartmentFixtures</argument>
         <argument>App\DataFixtures\FormationFixtures</argument>
         <argument>App\DataFixtures\SchoolFixtures</argument>
+        <argument>App\DataFixtures\SectorFixtures</argument>
+        <argument>App\DataFixtures\UserFixtures</argument>
         <argument>App\Repository\CareerStepRepository</argument>
         <argument>App\Repository\CategoryRepository</argument>
         <argument>App\Repository\CompanyRepository</argument>
@@ -3852,6 +3860,10 @@
         <argument>.abstract.instanceof.App\DataFixtures\FormationFixtures</argument>
         <argument>.instanceof.Doctrine\Bundle\FixturesBundle\ORMFixtureInterface.0.App\DataFixtures\SchoolFixtures</argument>
         <argument>.abstract.instanceof.App\DataFixtures\SchoolFixtures</argument>
+        <argument>.instanceof.Doctrine\Bundle\FixturesBundle\ORMFixtureInterface.0.App\DataFixtures\SectorFixtures</argument>
+        <argument>.abstract.instanceof.App\DataFixtures\SectorFixtures</argument>
+        <argument>.instanceof.Doctrine\Bundle\FixturesBundle\ORMFixtureInterface.0.App\DataFixtures\UserFixtures</argument>
+        <argument>.abstract.instanceof.App\DataFixtures\UserFixtures</argument>
         <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CareerStepRepository</argument>
         <argument>.abstract.instanceof.App\Repository\CareerStepRepository</argument>
         <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CategoryRepository</argument>
@@ -3924,7 +3936,9 @@
         <argument>.service_locator.1vYpZ1B</argument>
         <argument>.service_locator.1vYpZ1B.kernel::registerContainerConfiguration()</argument>
         <argument>.service_locator.1vYpZ1B.kernel::loadRoutes()</argument>
-        <argument>.service_locator.8JS6QTA</argument>
+        <argument>.service_locator.8hlUmqx</argument>
+        <argument>.service_locator.8hlUmqx.App\Controller\FormationController::index()</argument>
+        <argument>.service_locator.Y7fod0U</argument>
         <argument>.service_locator.nqEKT7G</argument>
         <argument>.debug.value_resolver.argument_resolver.request</argument>
         <argument>.debug.value_resolver.argument_resolver.session</argument>
@@ -4556,6 +4570,12 @@
         </argument>
         <argument key="SchoolFixtures" type="collection">
           <argument>App\DataFixtures\SchoolFixtures</argument>
+        </argument>
+        <argument key="SectorFixtures" type="collection">
+          <argument>App\DataFixtures\SectorFixtures</argument>
+        </argument>
+        <argument key="UserFixtures" type="collection">
+          <argument>App\DataFixtures\UserFixtures</argument>
         </argument>
         <argument key="CareerStepRepository" type="collection">
           <argument>App\Repository\CareerStepRepository</argument>
@@ -6420,6 +6440,14 @@
             <argument key="fixture" type="service" id="App\DataFixtures\SchoolFixtures"/>
             <argument key="groups" type="collection"/>
           </argument>
+          <argument type="collection">
+            <argument key="fixture" type="service" id="App\DataFixtures\SectorFixtures"/>
+            <argument key="groups" type="collection"/>
+          </argument>
+          <argument type="collection">
+            <argument key="fixture" type="service" id="App\DataFixtures\UserFixtures"/>
+            <argument key="groups" type="collection"/>
+          </argument>
         </argument>
       </call>
     </service>
@@ -6484,6 +6512,10 @@
     <service id=".abstract.instanceof.App\DataFixtures\FormationFixtures" class="App\DataFixtures\FormationFixtures" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\FixturesBundle\ORMFixtureInterface.0.App\DataFixtures\SchoolFixtures" class="App\DataFixtures\SchoolFixtures" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\DataFixtures\SchoolFixtures" class="App\DataFixtures\SchoolFixtures" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\FixturesBundle\ORMFixtureInterface.0.App\DataFixtures\SectorFixtures" class="App\DataFixtures\SectorFixtures" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\DataFixtures\SectorFixtures" class="App\DataFixtures\SectorFixtures" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\FixturesBundle\ORMFixtureInterface.0.App\DataFixtures\UserFixtures" class="App\DataFixtures\UserFixtures" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\DataFixtures\UserFixtures" class="App\DataFixtures\UserFixtures" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CareerStepRepository" class="App\Repository\CareerStepRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\CareerStepRepository" class="App\Repository\CareerStepRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CategoryRepository" class="App\Repository\CategoryRepository" autowire="true" abstract="true"/>
@@ -7044,15 +7076,29 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.1vYpZ1B" method="withContext"/>
     </service>
-    <service id=".service_locator.8JS6QTA" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.8hlUmqx" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="formationRepository" type="service_closure" id="App\Repository\FormationRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.8hlUmqx.App\Controller\FormationController::index()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\FormationController::index()"/>
+      <argument>App\Controller\FormationController::index()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.8hlUmqx" method="withContext"/>
+    </service>
+    <service id=".service_locator.Y7fod0U" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="App\Kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="kernel::loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
         <argument key="App\Kernel::loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
+        <argument key="App\Controller\FormationController::index" type="service_closure" id=".service_locator.8hlUmqx.App\Controller\FormationController::index()"/>
         <argument key="kernel:registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="kernel:loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
+        <argument key="App\Controller\FormationController:index" type="service_closure" id=".service_locator.8hlUmqx.App\Controller\FormationController::index()"/>
       </argument>
     </service>
     <service id=".service_locator.nqEKT7G" class="Symfony\Component\DependencyInjection\ServiceLocator">
@@ -8238,7 +8284,7 @@
     <service id="security.token_storage" alias="security.untracked_token_storage" public="true"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.ryAvHi4" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.8JS6QTA"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.Y7fod0U"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.W55Po6X"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id="Psr\Log\LoggerInterface" alias="logger"/>
@@ -8252,6 +8298,7 @@
     <service id="security.event_dispatcher.main" alias="debug.security.event_dispatcher.main"/>
     <service id="doctrine.orm.default_metadata_driver" alias=".doctrine.orm.default_metadata_driver"/>
     <service id=".service_locator.c0wzfI4" alias=".service_locator.1vYpZ1B"/>
+    <service id=".service_locator.P2foOUG" alias=".service_locator.8hlUmqx"/>
     <service id=".service_locator.i3GpbeL" alias=".service_locator.TJNRSaV"/>
   </services>
 </container>

@@ -23,7 +23,8 @@ class SchoolFixtures extends Fixture
         foreach ($schools as [$name, $location]) {
             $school = new School();
             $school->setName($name);
-            $school->setLocation($location);
+            $school->setCity($location);
+            $school->setCreatedAt(new \DateTimeImmutable());
             $manager->persist($school);
         }
         $manager->flush();

@@ -12,14 +12,21 @@ class SectorFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $sectors = [
-            ['Développement web'],
-            ['Développement logiciel'],
-            ['Systèmes et réseaux'],
-            ['Cybersécurité'],
-            ['Intelligence artificielle'],
-            ['Jeu vidéo'],
-            ['Data science'],
-            ['Informatique mobile'],
+            'Numérique et ESN',
+            'Édition de logiciels',
+            'Télécommunications et hébergement',
+            'Agence web et communication',
+            'Banque et assurance',
+            'Commerce et distribution',
+            'Industrie',
+            'Transport et logistique',
+            'Santé et action sociale',
+            'Administration publique',
+            'Enseignement et formation',
+            'Énergie et environnement',
+            'Bâtiment et immobilier',
+            'Conseil et services aux entreprises',
+            'Autre secteur',
         ];
 
         foreach ($sectors as [$name]) {
