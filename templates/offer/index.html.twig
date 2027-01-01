@@ -4,157 +4,151 @@
 
 {% block body %}
 
-    <section class="max-w-7xl mx-auto p-6">
+    <section class="bandeau-page">
 
-        <h1 class="text-3xl font-bold">Offres</h1>
+        <div class="conteneur">
 
-        <p>Retrouvez les offres relayées par les anciens élèves.</p>
+            <h1>
+                Offres relayées <strong>par les anciens élèves</strong>
+            </h1>
 
-        <form method="get"
-              action="{{ path('app_offer_index') }}"
-              class="grid grid-cols-1 md:grid-cols-4 gap-4 my-6">
+            <p>
+                Des stages, des alternances et des emplois relayés
+                par d’anciens élèves de Saint-Vincent.
+                Vous postulez sur le site de l’entreprise.
+            </p>
 
-            <div>
-                <label for="keyword">Mot-clé</label>
+        </div>
 
-                <input type="text"
-                       id="keyword"
-                       name="keyword"
-                       value="{{ keyword }}"
-                       placeholder="Rechercher une offre"
-                       class="w-full border rounded-lg p-2">
+    </section>
+
+    <div class="conteneur section-espace">
+
+        <form method="get" class="filtres-offres champs-symfony">
+
+            <div class="grille-filtres">
+
+                <div>
+                    <label for="q">Mot-clé</label>
+
+                    <twig:Input
+                        type="search"
+                        name="q"
+                        id="q"
+                        placeholder="Titre, entreprise, mot du résumé"
+                        :value="app.request.query.get('q')"
+                    />
+                </div>
+
+                <div>
+
+                    <label for="category">Catégorie</label>
+
+                    <select name="category" id="category">
+
+                        <option value="">Toutes</option>
+
+                        {% for category in categories %}
+
+                            <option value="{{ category.id }}"
+                                {% if app.request.query.get('category') == category.id %}
+                                    selected
+                                {% endif %}>
+
+                                {{ category.name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="department">Département</label>
+
+                    <select name="department" id="department">
+
+                        <option value="">Tous</option>
+
+                        {% for department in departments %}
+
+                            <option value="{{ department.id }}"
+                                {% if app.request.query.get('department') == department.id %}
+                                    selected
+                                {% endif %}>
+
+                                {{ department.name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
             </div>
 
-            <div>
-                <label for="category">Catégorie</label>
+            <div class="mt-4">
 
-                <select id="category"
-                        name="category"
-                        class="w-full border rounded-lg p-2">
-
-                    <option value="0">Toutes</option>
-
-                    {% for category in categories %}
-                        <option value="{{ category.id }}"
-                            {% if category.id == selectedCategory %}
-                                selected
-                            {% endif %}>
-
-                            {{ category.name }}
-
-                        </option>
-                    {% endfor %}
-
-                </select>
-            </div>
-
-            <div>
-                <label for="department">Département</label>
-
-                <select id="department"
-                        name="department"
-                        class="w-full border rounded-lg p-2">
-
-                    <option value="0">Tous</option>
-
-                    {% for department in departments %}
-                        <option value="{{ department.id }}"
-                            {% if department.id == selectedDepartment %}
-                                selected
-                            {% endif %}>
-
-                            {{ department.name }} ({{ department.code }})
-
-                        </option>
-                    {% endfor %}
-
-                </select>
-            </div>
-
-            <div class="self-end">
-
-                <button type="submit"
-                        class="rounded-lg bg-primary px-4 py-2 text-primary-foreground">
+                <twig:Button type="submit">
                     Rechercher
-                </button>
-
-                <a href="{{ path('app_offer_index') }}">
-                    Réinitialiser
-                </a>
+                </twig:Button>
 
             </div>
+
+            <a href="{{ path('app_offer_index') }}">
+                Effacer les filtres
+            </a>
 
         </form>
 
-        <p>{{ total }} offres · les plus récentes d'abord</p>
+        <div class="flex items-center justify-between flex-wrap gap-4 mt-12 mb-6">
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+            <p>
+                <strong>{{ offers|length }} offres</strong>
+            </p>
+
+            <div class="flex gap-3">
+
+                <twig:Badge class="badge-stage">
+                    Stage
+                </twig:Badge>
+
+                <twig:Badge class="badge-alternance">
+                    Alternance
+                </twig:Badge>
+
+                <twig:Badge class="badge-emploi">
+                    Emploi
+                </twig:Badge>
+
+            </div>
+
+        </div>
+
+        <div class="grille-offres">
 
             {% for offer in offers %}
 
-                <article class="border rounded-lg p-4">
-
-                    <p>{{ offer.category.name }}</p>
-
-                    <h2 class="text-xl font-bold">
-                        {{ offer.title }}
-                    </h2>
-
-                    <p>{{ offer.company.name }}</p>
-
-                    <p>
-                        {{ offer.department.name }}
-                        ({{ offer.department.code }})
-                    </p>
-
-                    <p>{{ offer.summary }}</p>
-
-                    {% if offer.applicationDeadline %}
-                        <p>
-                            Candidature avant le
-                            {{ offer.applicationDeadline|date('d/m/Y') }}
-                        </p>
-                    {% endif %}
-
-                    <a href="{{ path('app_offer_show', {id: offer.id}) }}">
-                        Voir l'offre
-                    </a>
-
-                </article>
+                {% include 'offer/_carte.html.twig' %}
 
             {% else %}
 
-                <p>Aucune offre ne correspond à votre recherche.</p>
+                <p>Aucune offre disponible.</p>
 
             {% endfor %}
 
         </div>
 
-        {% if totalPages > 1 %}
+        <p class="aide mt-6">
+            Pour contacter la personne qui relaie une offre, connectez-vous.
+            Tout le monde peut postuler sur le site de l’entreprise.
+        </p>
 
-            <nav class="flex justify-center gap-4">
-
-                {% for number in 1..totalPages %}
-
-                    <a href="{{ path('app_offer_index', {
-                        page: number,
-                        keyword: keyword,
-                        category: selectedCategory,
-                        department: selectedDepartment
-                    }) }}"
-                       class="border rounded-lg p-2
-                       {% if number == page %}font-bold{% endif %}">
-
-                        {{ number }}
-
-                    </a>
-
-                {% endfor %}
-
-            </nav>
-
-        {% endif %}
-
-    </section>
+    </div>
 
 {% endblock %}

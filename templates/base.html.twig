@@ -1,27 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Les Anciens de Saint-Vincent{% endblock %}</title>
+
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    {% endblock %}
+
+    {% block javascripts %}
+        {{ importmap('app') }}
+    {% endblock %}
+</head>
+
 <body>
 
-    <header class="border-b">
-        <nav class="max-w-7xl mx-auto flex flex-wrap items-center
-                    justify-between p-4 gap-4">
-
-            <a href="{{ path('app_home') }}">
-                Les Anciens de Saint-Vincent
-            </a>
-
-            <div class="flex flex-wrap items-center gap-6">
-
-                <a href="{{ path('app_home') }}">Accueil</a>
-
-                <a href="{{ path('app_offer_index') }}">Offres</a>
-
-                <a href="/connexion">Se connecter</a>
-
-                <a href="/inscription">Rejoindre le réseau</a>
-
-            </div>
-
-        </nav>
-    </header>
+    {% include '_entete.html.twig' %}
 
     <main>
         {% for type, messages in app.flashes %}
@@ -35,20 +31,7 @@
         {% block body %}{% endblock %}
     </main>
 
-    <footer class="border-t p-6">
-
-        <p>Les Anciens de Saint-Vincent</p>
-
-        <a href="/mentions-legales">Mentions légales</a>
-
-        <a href="/mentions-legales#confidentialite">
-            Confidentialité
-        </a>
-
-        <a href="/mentions-legales#accessibilite">
-            Accessibilité
-        </a>
-
-    </footer>
+    {% include '_pied.html.twig' %}
 
 </body>
+</html>

@@ -15,7 +15,6 @@ use Symfony\Component\HttpFoundation\Request;
 class OfferController extends AbstractController
 {
     #[Route('/offres', name: 'app_offer_index')]
-    #[Route('/offres', name: 'app_offer_index')]
     public function index(
         Request $request,
         OfferRepository $offerRepository,

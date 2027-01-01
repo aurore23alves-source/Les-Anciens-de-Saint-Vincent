@@ -4,46 +4,107 @@
 
 {% block body %}
 
-    <h1>Se connecter</h1>
+    <div class="connexion-page">
 
-    {% if error %}
-        <div class="alert alert-danger">
-            Adresse email ou mot de passe incorrect.
-        </div>
-    {% endif %}
+        <section class="connexion-gauche">
 
-    <form method="post">
+            <h2 class="titre-section">
+                Retrouvez <strong>votre réseau</strong>
+            </h2>
 
-        <label for="username">Adresse email</label>
+            <p>Avec votre compte, vous accédez à :</p>
 
-        <input type="email"
-               name="_username"
-               id="username"
-               value="{{ last_username }}"
-               autocomplete="email"
-               required>
+            <ul class="liste-avantages">
+                <li>L’annuaire des anciens élèves, par formation et par promotion</li>
+                <li>Les offres de stage, d’alternance et d’emploi relayées par le réseau</li>
+                <li>Les mises en relation avec d’anciens élèves</li>
+            </ul>
 
-        <label for="password">Mot de passe</label>
+            {% if nombreAnciens is defined and nombreAnciens >= 50 %}
+                <div class="compteur">
+                    <span class="compteur-nombre">{{ nombreAnciens }}</span>
 
-        <input type="password"
-               name="_password"
-               id="password"
-               autocomplete="current-password"
-               required>
+                    <span class="compteur-texte">
+                        anciens élèves déjà dans le réseau
+                    </span>
+                </div>
+            {% endif %}
 
-        <input type="hidden"
-               name="_csrf_token"
-               value="{{ csrf_token('authenticate') }}">
+        </section>
 
-        <button type="submit">Se connecter</button>
+        <section class="connexion-droite">
 
-    </form>
+            <div class="connexion-formulaire">
 
-    <p>
-        Pas encore de compte ?
-        <a href="{{ path('app_registration') }}">
-            Rejoindre le réseau
-        </a>
-    </p>
+                <h1>Se connecter</h1>
+
+                <p class="aide mt-2 mb-6">
+                    Avec l’adresse email et le mot de passe de votre compte.
+                </p>
+
+                {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                <form method="post">
+
+                    <div class="mb-5">
+
+                        <label for="username" class="block mb-2">
+                            Adresse email
+                        </label>
+
+                        <twig:Input
+                            type="email"
+                            name="_username"
+                            id="username"
+                            :value="last_username"
+                            required
+                            autofocus
+                        />
+
+                    </div>
+
+                    <div class="mb-5">
+
+                        <label for="password" class="block mb-2">
+                            Mot de passe
+                        </label>
+
+                        <twig:Input
+                            type="password"
+                            name="_password"
+                            id="password"
+                            required
+                        />
+
+                    </div>
+
+                    <input type="hidden"
+                           name="_csrf_token"
+                           value="{{ csrf_token('authenticate') }}">
+
+                    <twig:Button type="submit" class="w-full">
+                        Se connecter
+                    </twig:Button>
+
+                </form>
+
+                <hr class="separation">
+
+                <p>
+                    Pas encore de compte ?
+                    <a href="/inscription" class="underline">
+                        Rejoindre le réseau
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
 
 {% endblock %}

@@ -9,3 +9,5 @@ services:
             - '../src/DependencyInjection/'
             - '../src/Entity/'
             - '../src/Kernel.php'
+
+    Twig\Extra\Html\HtmlExtension: ~

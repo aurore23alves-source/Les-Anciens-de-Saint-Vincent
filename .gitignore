@@ -1,3 +1,5 @@
 /vendor/
 /var/cache/
 /var/log/
+/var/
+var/tailwind/v4.3.5/tailwindcss-windows-x64.exe

@@ -1,0 +1,51 @@
+
+
+<header class="entete-site">
+
+    <nav class="conteneur flex flex-wrap items-center justify-between gap-6 py-4">
+
+        <a href="{{ path('app_home') }}" class="marque-site">
+
+            <img src="{{ asset('images/logo.png') }}" alt="Logo du lycée">
+
+            <div>
+                <p class="marque-nom">
+                    Les Anciens de Saint-Vincent
+                </p>
+
+                <p class="marque-sous-titre">
+                    Lycée Saint-Vincent · Senlis
+                </p>
+            </div>
+
+        </a>
+
+        <div class="flex items-center gap-6">
+
+            <a href="{{ path('app_offer_index') }}">
+                Offres
+            </a>
+
+            {% if app.user %}
+
+                <a href="{{ path('app_logout') }}">
+                    Se déconnecter
+                </a>
+
+            {% else %}
+
+                <a href="{{ path('app_login') }}">
+                    Se connecter
+                </a>
+
+                <twig:Button as="a" href="{{ path('app_registration') }}">
+                    Rejoindre le réseau
+                </twig:Button>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+</header>

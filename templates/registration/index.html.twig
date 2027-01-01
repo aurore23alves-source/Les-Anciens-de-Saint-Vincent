@@ -4,28 +4,142 @@
 
 {% block body %}
 
-    <h1>Rejoindre le réseau</h1>
+    <section class="bandeau-page">
 
-    <p>Les champs suivis d'un astérisque sont obligatoires.</p>
+        <div class="conteneur">
 
-    {{ form_start(form) }}
+            <h1>Rejoindre <strong>le réseau</strong></h1>
 
-        {{ form_row(form.role) }}
-        {{ form_row(form.firstName) }}
-        {{ form_row(form.lastName) }}
-        {{ form_row(form.btsYear) }}
-        {{ form_row(form.bachelorYear) }}
-        {{ form_row(form.email) }}
-        {{ form_row(form.plainPassword) }}
-        {{ form_row(form.agreeTerms) }}
+            <p>
+                Inscription gratuite, validée par le lycée.
+                Vous accédez ensuite à l’annuaire des anciens élèves,
+                aux offres et aux mises en relation.
+            </p>
 
-        <button type="submit">S'inscrire</button>
+        </div>
 
-    {{ form_end(form) }}
+    </section>
 
-    <p>
-        Déjà inscrit ?
-        <a href="{{ path('app_login') }}">Se connecter</a>
-    </p>
+    <div class="conteneur inscription-page">
+
+        <p class="aide mb-6">
+            Les champs suivis d’un astérisque (*) sont obligatoires.
+        </p>
+
+        {{ form_start(form, {'attr': {'class': 'champs-symfony'}}) }}
+
+        {{ form_errors(form) }}
+
+        <section class="ligne-inscription">
+
+            <div>
+                <h2>Vous êtes</h2>
+
+                <p class="aide">
+                    Le lycée vérifie votre inscription à partir de ces informations.
+                </p>
+            </div>
+
+            <div class="choix">
+                {{ form_row(form.role) }}
+            </div>
+
+        </section>
+
+        <section class="ligne-inscription">
+
+            <div>
+                <h2>Identité</h2>
+
+                <p class="aide">
+                    Votre nom tel qu’il figure dans les listes du lycée.
+                </p>
+            </div>
+
+            <div class="deux-champs">
+                {{ form_row(form.firstName) }}
+                {{ form_row(form.lastName) }}
+            </div>
+
+        </section>
+
+        <section class="ligne-inscription">
+
+            <div>
+                <h2>Vos formations à Saint-Vincent</h2>
+
+                <p class="aide">
+                    Le BTS SIO, le Bachelor, ou les deux.
+                    Si vous êtes élève, indiquez l’année de sortie prévue.
+                </p>
+            </div>
+
+            <div class="deux-champs">
+                {{ form_row(form.btsYear) }}
+                {{ form_row(form.bachelorYear) }}
+            </div>
+
+        </section>
+
+        <section class="ligne-inscription">
+
+            <div>
+                <h2>Vos identifiants</h2>
+
+                <p class="aide">
+                    Ils vous serviront à vous connecter.
+                </p>
+            </div>
+
+            <div>
+                <div class="champ">
+                    {{ form_row(form.email) }}
+                </div>
+
+                <div class="champ">
+                    {{ form_row(form.plainPassword) }}
+                </div>
+            </div>
+
+        </section>
+
+        <section class="ligne-inscription">
+
+            <div>
+                <h2>Vos accords</h2>
+
+                <p class="aide">
+                    Vos coordonnées ne sont jamais affichées sans votre accord.
+                </p>
+            </div>
+
+            <div class="choix">
+                {{ form_row(form.agreeTerms) }}
+            </div>
+
+        </section>
+
+        <div class="ligne-inscription">
+
+            <div></div>
+
+            <div class="flex flex-wrap items-center gap-4">
+
+                <twig:Button type="submit">
+                    Envoyer mon inscription
+                </twig:Button>
+
+                <p class="aide">
+                    Vous avez déjà un compte ?
+                    <a href="/connexion">Se connecter</a>
+                </p>
+
+            </div>
+
+        </div>
+
+        {{ form_end(form) }}
+
+    </div>
 
 {% endblock %}

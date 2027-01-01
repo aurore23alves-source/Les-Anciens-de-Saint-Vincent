@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Couleurs relevées sur la maquette */
+:root {
+    --sv-bleu: #2d416e;
+    --sv-marine: #0b173c;
+    --sv-jaune: #ffbd00;
+    --sv-gris: #f3f5f9;
+    --sv-bordure: #dce0e6;
+}
+
+body {
+    color: var(--sv-marine);
+    background-color: white;
+    line-height: 1.6;
+}
+
+.conteneur {
+    width: 100%;
+    max-width: 1248px;
+    margin: auto;
+    padding-inline: 24px;
+}
+
+.saint-vincent { white-space: nowrap; }
+
+.titre-section {
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 300;
+    margin-bottom: 24px;
+}
+.titre-section strong { font-weight: 700; }
+
+/* En-tête et pied de page */
+.entete-site { border-bottom: 5px solid var(--sv-bordure); padding: 24px 0; }
+.marque-site { display: flex; align-items: center; gap: 12px; }
+.marque-site img { width: 34px; height: auto; }
+.marque-nom { font-family: Georgia, serif; font-size: 23px; font-weight: 700; line-height: 1.2; }
+.marque-sous-titre { font-size: 12px; line-height: 1.4; }
+.pied-site { background-color: var(--sv-gris); border-top: 1px solid var(--sv-bordure); }
+
+/* Accueil : le panneau bleu chevauche la photo. */
+.hero { position: relative; }
+.hero-photo { width: 100%; height: auto; aspect-ratio: 18 / 7; object-fit: cover; display: block; }
+.hero-contenu {
+    position: relative;
+    margin-top: -300px;
+    width: 60%;
+    background-color: var(--sv-bleu);
+    color: white;
+    padding: 48px;
+}
+.hero-contenu h1 { font-size: 54px; font-weight: 300; line-height: 1.12; margin-bottom: 24px; }
+.hero-contenu h1 strong { font-weight: 700; }
+.hero-contenu p { font-size: 18px; max-width: 560px; }
+.compteur { display: flex; align-items: center; gap: 14px; }
+.compteur-nombre { color: var(--sv-jaune); font-size: 56px; font-weight: 800; line-height: 1; }
+.compteur-texte { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.section-espace { padding: 80px 0; }
+.section-grise { background-color: var(--sv-gris); }
+.tuiles-public { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tuile-public { padding: 40px; color: white; display: flex; flex-direction: column; background-color: var(--sv-marine); }
+.tuile-public + .tuile-public { background-color: var(--sv-bleu); }
+.tuile-public h3 { font-size: 28px; font-weight: 700; line-height: 1.25; margin-bottom: 16px; }
+.liste-avantages { list-style: none; padding: 0; margin: 18px 0 24px; }
+.liste-avantages li { margin-bottom: 12px; padding-left: 28px; position: relative; }
+.liste-avantages li::before { content: "✓"; color: var(--sv-jaune); position: absolute; left: 0; }
+.tuile-public .action-tuile { margin-top: auto; }
+.grille-statistiques { display: grid; grid-template-columns: 1.75fr 1fr 1fr; gap: 24px; }
+.stat-ligne { height: 8px; border-radius: 6px; background-color: var(--sv-bleu); margin-top: 8px; }
+
+/* Bandeau de titre des pages intérieures. */
+.bandeau-page { background-color: var(--sv-bleu); color: white; padding: 44px 0; }
+.bandeau-page h1 { font-size: 40px; font-weight: 300; line-height: 1.2; margin-bottom: 12px; }
+.bandeau-page h1 strong { font-weight: 700; }
+.bandeau-page p { max-width: 760px; }
+
+/* Connexion : deux moitiés, bleu et blanc. */
+.connexion-page { display: grid; grid-template-columns: 1fr 1fr; min-height: 735px; }
+.connexion-gauche { background-color: var(--sv-bleu); color: white; padding: 70px 48px 70px max(24px, calc((100vw - 1200px) / 2)); }
+.connexion-droite { padding: 70px 64px; }
+.connexion-formulaire { max-width: 420px; }
+.connexion-formulaire h1 { font-size: 34px; font-weight: 800; line-height: 1.2; }
+.separation { border: 0; border-top: 1px solid var(--sv-bordure); margin: 40px 0 20px; }
+
+/* Inscription : intitulé à gauche, champs à droite. */
+.inscription-page { padding-top: 28px; padding-bottom: 100px; }
+.ligne-inscription { display: grid; grid-template-columns: 250px minmax(0, 640px); gap: 52px; border-top: 1px solid var(--sv-bordure); padding: 32px 0; }
+.ligne-inscription h2 { font-size: 17px; font-weight: 600; }
+.aide { font-size: 14px; color: #606774; }
+.deux-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Espacements des champs Symfony générés en attendant leur intégration au kit. */
+.champs-symfony label { display: block; font-size: 14px; margin-bottom: 6px; }
+.champs-symfony input:not([type="radio"]):not([type="checkbox"]),
+.champs-symfony select { width: 100%; min-height: 40px; border: 1px solid #aeb5bf; border-radius: 5px; background-color: white; padding: 8px 12px; }
+.champs-symfony input[type="radio"], .champs-symfony input[type="checkbox"] { margin-right: 8px; accent-color: var(--sv-bleu); }
+.champs-symfony .champ { margin-bottom: 18px; }
+.champs-symfony ul { color: #a32121; font-size: 14px; }
+.champs-symfony .choix label { display: inline-block; margin-right: 10px; }
+
+/* Offres */
+.filtres-offres { background-color: var(--sv-gris); padding: 24px; }
+.grille-filtres { display: grid; grid-template-columns: 2.8fr 1fr 1fr; gap: 16px; }
+.grille-offres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.offres-accueil { display: flex; overflow-x: auto; gap: 16px; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+.offres-accueil > * { flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; }
+.offre-titre { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; line-height: 1.3; }
+.offre-auteur { border-top: 1px solid var(--sv-bordure); margin-top: auto; padding: 16px 24px; font-size: 13px; }
+.badge-stage { background-color: #dce9fa; color: var(--sv-marine); }
+.badge-alternance { background-color: #ffefb9; color: #624700; }
+.badge-emploi { background-color: #e4efbc; color: #3e4d14; }
+
+@media (max-width: 1000px) {
+    .hero-contenu { width: 78%; margin-top: -180px; }
+    .hero-contenu h1 { font-size: 44px; }
+    .grille-offres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .offres-accueil > * { flex-basis: 45%; }
+    .connexion-droite, .connexion-gauche { padding: 48px 32px; }
+    .grille-statistiques { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+    .conteneur { padding-inline: 20px; }
+    .hero-photo { height: 280px; }
+    .hero-contenu { width: 100%; margin-top: -40px; padding: 28px; }
+    .hero-contenu h1 { font-size: 34px; }
+    .titre-section, .bandeau-page h1 { font-size: 30px; }
+    .section-espace { padding: 48px 0; }
+    .tuiles-public, .grille-statistiques, .connexion-page,
+    .ligne-inscription, .deux-champs, .grille-filtres, .grille-offres { grid-template-columns: 1fr; }
+    .ligne-inscription { gap: 16px; }
+    .connexion-droite, .connexion-gauche { padding: 36px 24px; }
+    .connexion-formulaire { max-width: none; }
+    .tuile-public { padding: 28px; }
+    .offres-accueil > * { flex-basis: 85%; }
+}
