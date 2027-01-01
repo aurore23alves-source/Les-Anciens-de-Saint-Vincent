@@ -16,7 +16,7 @@ if (!\class_exists(App_KernelDevDebugContainer::class, false)) {
 
 return new \ContainerA4tKSni\App_KernelDevDebugContainer([
     'container.build_hash' => 'A4tKSni',
-    'container.build_id' => 'c569e171',
-    'container.build_time' => 1798209777,
+    'container.build_id' => 'ee46f7e8',
+    'container.build_time' => 1798821570,
     'container.runtime_mode' => \in_array(\PHP_SAPI, ['cli', 'phpdbg', 'embed'], true) ? 'web=0' : 'web=1',
 ], __DIR__.\DIRECTORY_SEPARATOR.'ContainerA4tKSni');
