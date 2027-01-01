@@ -6,6 +6,26 @@
 
     <h1>Rejoindre le réseau</h1>
 
-    <p>Inscrivez-vous pour rejoindre le réseau des élèves et anciens élèves de Saint-Vincent.</p>
+    <p>Les champs suivis d'un astérisque sont obligatoires.</p>
+
+    {{ form_start(form) }}
+
+        {{ form_row(form.role) }}
+        {{ form_row(form.firstName) }}
+        {{ form_row(form.lastName) }}
+        {{ form_row(form.btsYear) }}
+        {{ form_row(form.bachelorYear) }}
+        {{ form_row(form.email) }}
+        {{ form_row(form.plainPassword) }}
+        {{ form_row(form.agreeTerms) }}
+
+        <button type="submit">S'inscrire</button>
+
+    {{ form_end(form) }}
+
+    <p>
+        Déjà inscrit ?
+        <a href="{{ path('app_login') }}">Se connecter</a>
+    </p>
 
 {% endblock %}

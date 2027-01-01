@@ -17,67 +17,110 @@
             <div>
                 <label for="keyword">Mot-clé</label>
 
-                <twig:Input
-                    id="keyword"
-                    name="keyword"
-                    :value="keyword"
-                    placeholder="Rechercher une offre"
-                />
+                <input type="text"
+                       id="keyword"
+                       name="keyword"
+                       value="{{ keyword }}"
+                       placeholder="Rechercher une offre"
+                       class="w-full border rounded-lg p-2">
             </div>
 
             <div>
                 <label for="category">Catégorie</label>
 
-                <twig:Select id="category" name="category">
+                <select id="category"
+                        name="category"
+                        class="w-full border rounded-lg p-2">
 
                     <option value="0">Toutes</option>
 
                     {% for category in categories %}
                         <option value="{{ category.id }}"
-                            {% if category.id == selectedCategory %}selected{% endif %}>
+                            {% if category.id == selectedCategory %}
+                                selected
+                            {% endif %}>
 
                             {{ category.name }}
 
                         </option>
                     {% endfor %}
 
-                </twig:Select>
+                </select>
             </div>
 
             <div>
                 <label for="department">Département</label>
 
-                <twig:Select id="department" name="department">
+                <select id="department"
+                        name="department"
+                        class="w-full border rounded-lg p-2">
 
                     <option value="0">Tous</option>
 
                     {% for department in departments %}
                         <option value="{{ department.id }}"
-                            {% if department.id == selectedDepartment %}selected{% endif %}>
+                            {% if department.id == selectedDepartment %}
+                                selected
+                            {% endif %}>
 
                             {{ department.name }} ({{ department.code }})
 
                         </option>
                     {% endfor %}
 
-                </twig:Select>
+                </select>
             </div>
 
             <div class="self-end">
-                <twig:Button type="submit">
+
+                <button type="submit"
+                        class="rounded-lg bg-primary px-4 py-2 text-primary-foreground">
                     Rechercher
-                </twig:Button>
+                </button>
+
+                <a href="{{ path('app_offer_index') }}">
+                    Réinitialiser
+                </a>
+
             </div>
 
         </form>
 
-        <p>{{ total }} offres · les plus récentes d’abord</p>
+        <p>{{ total }} offres · les plus récentes d'abord</p>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
 
             {% for offer in offers %}
 
-                {% include 'offer/_card.html.twig' %}
+                <article class="border rounded-lg p-4">
+
+                    <p>{{ offer.category.name }}</p>
+
+                    <h2 class="text-xl font-bold">
+                        {{ offer.title }}
+                    </h2>
+
+                    <p>{{ offer.company.name }}</p>
+
+                    <p>
+                        {{ offer.department.name }}
+                        ({{ offer.department.code }})
+                    </p>
+
+                    <p>{{ offer.summary }}</p>
+
+                    {% if offer.applicationDeadline %}
+                        <p>
+                            Candidature avant le
+                            {{ offer.applicationDeadline|date('d/m/Y') }}
+                        </p>
+                    {% endif %}
+
+                    <a href="{{ path('app_offer_show', {id: offer.id}) }}">
+                        Voir l'offre
+                    </a>
+
+                </article>
 
             {% else %}
 
@@ -89,34 +132,26 @@
 
         {% if totalPages > 1 %}
 
-            <twig:Pagination>
+            <nav class="flex justify-center gap-4">
 
-                <twig:Pagination:Content>
+                {% for number in 1..totalPages %}
 
-                    {% for number in 1..totalPages %}
+                    <a href="{{ path('app_offer_index', {
+                        page: number,
+                        keyword: keyword,
+                        category: selectedCategory,
+                        department: selectedDepartment
+                    }) }}"
+                       class="border rounded-lg p-2
+                       {% if number == page %}font-bold{% endif %}">
 
-                        <twig:Pagination:Item>
+                        {{ number }}
 
-                            <twig:Pagination:Link
-                                :href="path('app_offer_index', {
-                                    page: number,
-                                    keyword: keyword,
-                                    category: selectedCategory,
-                                    department: selectedDepartment
-                                })"
-                                :active="number == page">
+                    </a>
 
-                                {{ number }}
+                {% endfor %}
 
-                            </twig:Pagination:Link>
-
-                        </twig:Pagination:Item>
-
-                    {% endfor %}
-
-                </twig:Pagination:Content>
-
-            </twig:Pagination>
+            </nav>
 
         {% endif %}
 
