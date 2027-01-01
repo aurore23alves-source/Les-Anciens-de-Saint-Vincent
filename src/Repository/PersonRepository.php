@@ -16,6 +16,22 @@ class PersonRepository extends ServiceEntityRepository
         parent::__construct($registry, Person::class);
     }
 
+    public function countVisibleAlumni(): int
+    {
+        return (int) $this->createQueryBuilder('p')
+            ->select('COUNT(p.id)')
+            ->leftJoin('p.user', 'u')
+            ->andWhere('p.directoryVisible = true')
+            ->andWhere(
+                '(u.role = :role AND u.status = :status)
+                OR (p.user IS NULL AND p.informedAt IS NOT NULL)'
+            )
+            ->setParameter('role', 'alumni')
+            ->setParameter('status', 'active')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
 //    /**
 //     * @return Person[] Returns an array of Person objects
 //     */

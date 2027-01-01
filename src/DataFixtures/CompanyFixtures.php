@@ -10,7 +10,7 @@ class CompanyFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-       $companies = [
+        $companies = [
             ['NovaTech', 'Paris'],
             ['Nodevo', 'Chantilly'],
             ['Pixel Studio', 'Vincennes'],
@@ -21,12 +21,15 @@ class CompanyFixtures extends Fixture
             ['WebConnect', 'Versailles'],
         ];
 
-        foreach ($companies as [$name, $location]) {
+        foreach ($companies as $index => [$name, $location]) {
             $company = new Company();
+
             $company->setName($name);
             $company->setCity($location);
             $company->setCreatedAt(new \DateTimeImmutable());
+
             $manager->persist($company);
+            $this->addReference('company-' . $index, $company);
         }
 
         $manager->flush();

@@ -1,11 +1,125 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Les offres{% endblock %}
+{% block title %}Offres{% endblock %}
 
 {% block body %}
 
-    <h1>Les offres</h1>
+    <section class="max-w-7xl mx-auto p-6">
 
-    <p>Retrouvez les offres de stage, d'alternance et d'emploi proposées par les anciens élèves.</p>
+        <h1 class="text-3xl font-bold">Offres</h1>
+
+        <p>Retrouvez les offres relayées par les anciens élèves.</p>
+
+        <form method="get"
+              action="{{ path('app_offer_index') }}"
+              class="grid grid-cols-1 md:grid-cols-4 gap-4 my-6">
+
+            <div>
+                <label for="keyword">Mot-clé</label>
+
+                <twig:Input
+                    id="keyword"
+                    name="keyword"
+                    :value="keyword"
+                    placeholder="Rechercher une offre"
+                />
+            </div>
+
+            <div>
+                <label for="category">Catégorie</label>
+
+                <twig:Select id="category" name="category">
+
+                    <option value="0">Toutes</option>
+
+                    {% for category in categories %}
+                        <option value="{{ category.id }}"
+                            {% if category.id == selectedCategory %}selected{% endif %}>
+
+                            {{ category.name }}
+
+                        </option>
+                    {% endfor %}
+
+                </twig:Select>
+            </div>
+
+            <div>
+                <label for="department">Département</label>
+
+                <twig:Select id="department" name="department">
+
+                    <option value="0">Tous</option>
+
+                    {% for department in departments %}
+                        <option value="{{ department.id }}"
+                            {% if department.id == selectedDepartment %}selected{% endif %}>
+
+                            {{ department.name }} ({{ department.code }})
+
+                        </option>
+                    {% endfor %}
+
+                </twig:Select>
+            </div>
+
+            <div class="self-end">
+                <twig:Button type="submit">
+                    Rechercher
+                </twig:Button>
+            </div>
+
+        </form>
+
+        <p>{{ total }} offres · les plus récentes d’abord</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            {% for offer in offers %}
+
+                {% include 'offer/_card.html.twig' %}
+
+            {% else %}
+
+                <p>Aucune offre ne correspond à votre recherche.</p>
+
+            {% endfor %}
+
+        </div>
+
+        {% if totalPages > 1 %}
+
+            <twig:Pagination>
+
+                <twig:Pagination:Content>
+
+                    {% for number in 1..totalPages %}
+
+                        <twig:Pagination:Item>
+
+                            <twig:Pagination:Link
+                                :href="path('app_offer_index', {
+                                    page: number,
+                                    keyword: keyword,
+                                    category: selectedCategory,
+                                    department: selectedDepartment
+                                })"
+                                :active="number == page">
+
+                                {{ number }}
+
+                            </twig:Pagination:Link>
+
+                        </twig:Pagination:Item>
+
+                    {% endfor %}
+
+                </twig:Pagination:Content>
+
+            </twig:Pagination>
+
+        {% endif %}
+
+    </section>
 
 {% endblock %}

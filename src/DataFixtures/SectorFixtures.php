@@ -29,7 +29,7 @@ class SectorFixtures extends Fixture
             'Autre secteur',
         ];
 
-        foreach ($sectors as [$name]) {
+        foreach ($sectors as $name){
             $sector = new Sector();
             $sector->setName($name);
             $manager->persist($sector);

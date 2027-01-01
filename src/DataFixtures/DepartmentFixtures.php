@@ -120,6 +120,8 @@ class DepartmentFixtures extends Fixture
             $department->setName($name);
 
             $manager->persist($department);
+            $manager->persist($department);
+            $this->addReference('department-' . $code, $department);
         }
 
         $manager->flush();

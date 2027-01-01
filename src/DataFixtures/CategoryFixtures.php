@@ -18,13 +18,15 @@ class CategoryFixtures extends Fixture
         ['CDI', 'job'],
     ];
 
-        foreach ($categories as [$name, $family]) {
+        foreach ($categories as $index => [$name, $family]) {
             $category = new Category();
 
             $category->setName($name);
             $category->setFamily($family);
 
             $manager->persist($category);
+            $manager->persist($category);
+            $this->addReference('category-' . $index, $category);
         }
 
         $manager->flush();

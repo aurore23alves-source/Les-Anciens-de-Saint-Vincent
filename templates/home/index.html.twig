@@ -1,10 +1,72 @@
-
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil - Les Anciens de Saint-Vincent{% endblock %}
+{% block title %}Accueil{% endblock %}
 
 {% block body %}
-    <h1>Bienvenue sur Les Anciens de Saint-Vincent</h1>
 
-    <p>Retrouvez les anciens élèves et échangez avec eux.</p>
+    <section class="relative overflow-hidden">
+
+        <img src="{{ asset('images/hero-lycee.jpg') }}"
+             alt=""
+             class="absolute w-full h-full object-cover">
+
+        <div class="absolute inset-0 bg-black/50"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 py-24 text-white">
+
+            <h1 class="text-4xl font-bold">
+                Les Anciens de Saint-Vincent
+            </h1>
+
+            <p class="mt-4">
+                Le réseau des élèves et anciens élèves du BTS SIO
+                et du Bachelor du lycée Saint-Vincent.
+            </p>
+
+            {% if nombreAnciens >= 50 %}
+                <p>{{ nombreAnciens }} anciens élèves déjà dans le réseau</p>
+            {% endif %}
+
+            <a href="/inscription">
+                Rejoindre le réseau
+            </a>
+
+        </div>
+
+    </section>
+
+    <p>Nombre d'offres trouvées : {{ offers|length }}</p>
+
+    {% if offers is not empty %}
+
+    <section class="max-w-7xl mx-auto p-6">
+
+        <h2 class="text-2xl font-bold">
+            Les dernières offres
+        </h2>
+
+        {% for offer in offers %}
+
+            <article>
+
+                <h3>{{ offer.title }}</h3>
+
+                <p>{{ offer.company.name }}</p>
+
+                <p>{{ offer.category.name }}</p>
+
+                <p>{{ offer.summary }}</p>
+
+                <p>{{ offer.publishedAt|date('d/m/Y') }}</p>
+
+            </article>
+
+        {% endfor %}
+
+        <a href="/offres">Voir toutes les offres</a>
+
+    </section>
+
+{% endif %}
+
 {% endblock %}

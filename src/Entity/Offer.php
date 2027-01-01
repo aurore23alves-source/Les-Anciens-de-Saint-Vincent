@@ -218,4 +218,28 @@ class Offer
         $this->updatedAt = $updatedAt;
         return $this;
     }
+
+    public function isOnline(): bool
+    {
+        if ($this->status !== 'published' || $this->publishedAt === null) {
+            return false;
+        }
+
+        $now = new \DateTimeImmutable();
+
+        if ($this->publishedAt > $now) {
+            return false;
+        }
+
+        if ($this->publishedAt->modify('+1 month') <= $now) {
+            return false;
+        }
+
+        if ($this->applicationDeadline !== null
+            && $this->applicationDeadline < new \DateTimeImmutable('today')) {
+            return false;
+        }
+
+        return true;
+    }
 }
